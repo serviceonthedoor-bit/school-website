@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greenfield Public School</title>
+  <style>
+    :root {
+      --primary: #0d47a1;
+      --secondary: #42a5f5;
+      --accent: #ffb300;
+      --bg: #f4f8ff;
+      --text: #1f2937;
+      --white: #ffffff;
+      --card: #eef5ff;
+      --shadow: 0 10px 25px rgba(13, 71, 161, 0.12);
+      --radius: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+      background: rgba(244, 248, 255, 0.88);
+      border-bottom: 1px solid rgba(13, 71, 161, 0.08);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      list-style: none;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .nav-links a {
+      padding: 8px 10px;
+      border-radius: 10px;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: #e5efff;
+      color: var(--primary);
+    }
+
+    .hero {
+      padding: 80px 0 70px;
+      background:
+        radial-gradient(circle at 20% 10%, #cfe2ff 0, transparent 40%),
+        radial-gradient(circle at 80% 20%, #d9ecff 0, transparent 35%),
+        linear-gradient(135deg, #eef5ff 0%, #f6fbff 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      color: #0b2f73;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #3e4a63;
+      margin-bottom: 22px;
+      max-width: 55ch;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      background: #0b3f90;
+    }
+
+    .btn-secondary {
+      border: 2px solid #c7dbff;
+      color: #0b2f73;
+      background: #f8fbff;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--secondary);
+    }
+
+    .hero-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2ebff;
+    }
+
+    .hero-card h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .hero-card li {
+      background: var(--card);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      color: #2f436f;
+    }
+
+    section {
+      padding: 68px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: #102c63;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: #475569;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e4eeff;
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      background: #fff3cd;
+      color: #7a5600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .admissions {
+      background: #eaf3ff;
+    }
+
+    .admissions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .steps {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .steps li {
+      background: var(--white);
+      padding: 12px 14px;
+      border-radius: 12px;
+      border-left: 5px solid var(--secondary);
+      box-shadow: 0 6px 16px rgba(13, 71, 161, 0.08);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .contact-item {
+      background: var(--white);
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid #e4eeff;
+    }
+
+    footer {
+      background: #08254f;
+      color: #d6e4ff;
+      text-align: center;
+      padding: 18px 12px;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .cards,
+      .admissions-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">Greenfield Public School</div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#academics">Academics</a></li>
+        <li><a href="#admissions">Admissions</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Inspiring Young Minds for a Bright Future</h1>
+        <p>
+          Greenfield Public School provides a safe, inclusive, and engaging learning
+          environment where students grow academically, creatively, and socially.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#admissions">Apply Now</a>
+          <a class="btn btn-secondary" href="#contact">Book a Campus Visit</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <h3>Quick Information</h3>
+        <ul>
+          <li>Classes: Nursery to Grade 12</li>
+          <li>Board: CBSE</li>
+          <li>School Hours: 8:00 AM - 2:30 PM</li>
+          <li>Student-Teacher Ratio: 18:1</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-title">
+        <h2>About Our School</h2>
+        <p>Building character, confidence, and curiosity since 1998.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Our Mission</h3>
+          <p>
+            To nurture responsible learners with strong values, critical thinking,
+            and a lifelong love for knowledge.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Our Vision</h3>
+          <p>
+            To become a center of educational excellence that prepares students for
+            global opportunities and local leadership.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Campus Life</h3>
+          <p>
+            Modern classrooms, science labs, library, smart boards, and safe transport
+            support an enjoyable and effective learning journey.
+          </p>
+          <span class="badge">Safe & Student-Friendly Campus</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="academics">
+    <div class="container">
+      <div class="section-title">
+        <h2>Academics & Activities</h2>
+        <p>A balanced curriculum for excellence in studies and beyond.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Core Subjects</h3>
+          <p>Mathematics, Science, Social Science, English, and Languages with practical learning.</p>
+        </article>
+        <article class="card">
+          <h3>Co-Curricular</h3>
+          <p>Music, dance, art, theatre, coding clubs, and robotics to foster creativity and innovation.</p>
+        </article>
+        <article class="card">
+          <h3>Sports</h3>
+          <p>Football, basketball, athletics, yoga, and indoor games with trained coaches.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="admissions" id="admissions">
+    <div class="container">
+      <div class="section-title">
+        <h2>Admissions 2026-27</h2>
+        <p>Simple and transparent process for new applications.</p>
+      </div>
+      <div class="admissions-grid">
+        <div class="card">
+          <h3>How to Apply</h3>
+          <ul class="steps">
+            <li>1. Fill out the online or offline application form.</li>
+            <li>2. Submit required documents at the school office.</li>
+            <li>3. Attend interaction/assessment as scheduled.</li>
+            <li>4. Confirm admission by fee payment.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Required Documents</h3>
+          <ul class="steps">
+            <li>Birth certificate copy</li>
+            <li>Previous class report card</li>
+            <li>Passport-size photographs</li>
+            <li>Address proof and parent ID proof</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>We are happy to answer your questions and guide you.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <h3>Address</h3>
+          <p>Greenfield Public School, Lake Road, Bengaluru - 560001</p>
+        </div>
+        <div class="contact-item">
+          <h3>Phone</h3>
+          <p>+91 98765 43210</p>
+        </div>
+        <div class="contact-item">
+          <h3>Email</h3>
+          <p>info@greenfieldschool.edu</p>
+        </div>
+        <div class="contact-item">
+          <h3>Office Hours</h3>
+          <p>Monday to Saturday: 9:00 AM - 4:00 PM</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Greenfield Public School. All rights reserved.
+  </footer>
+</body>
+</html>
